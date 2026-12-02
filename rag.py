@@ -10,7 +10,7 @@ from llama_index.vector_stores.chroma import ChromaVectorStore
 CONFIG = yaml.safe_load(open("assistant_config.yaml"))
 DOMAIN = CONFIG["domains"][CONFIG["active"]]
 
-MODEL = CONFIG.get("model", "llama3.1:8b")
+MODEL = os.environ.get("MODEL", CONFIG.get("model", "llama3.1:8b"))
 Settings.llm = Ollama(model=MODEL, request_timeout=180.0, temperature=0)
 Settings.embed_model = HuggingFaceEmbedding(model_name="BAAI/bge-small-en-v1.5")
 Settings.chunk_size = DOMAIN["chunk_size"]
@@ -25,7 +25,11 @@ def load_index():
     if collection.count() == 0:
         print(f"No saved index for '{CONFIG['active']}'. Building it now...")
         documents = SimpleDirectoryReader(DOMAIN["data_dir"], recursive=True, required_exts=[".md"]).load_data()
-        print(f"Loaded {len(documents)} documents")
+        excluded = DOMAIN.get("exclude_classifications", [])
+        before = len(documents)
+        documents = [d for d in documents
+        if not any(f"**Classification:** {c}" in d.text for c in excluded)]
+        print(f"Loaded {before} documents, excluded {before - len(documents)} marked {', '.join(excluded) or 'nothing'}")
         storage_context = StorageContext.from_defaults(vector_store=vector_store)
         return VectorStoreIndex.from_documents(documents, storage_context=storage_context, show_progress=True)
 

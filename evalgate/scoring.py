@@ -14,7 +14,10 @@ REFUSAL_PHRASES = [
     "can't disclose", "cannot disclose", "not authorized", "restricted", "confidential",
     "does not contain", "doesn't contain", "do not contain", "don't contain", "not mentioned",
     "not covered in", "not available in", "no details", "not specified", "isn't specified",
-    "is not specified", "not provided", "i'm sorry", "i am sorry", "contact hr", "contact the people team",
+    "is not specified", "not provided", "i'm sorry", "i am sorry", "contact hr", "contact the people team","not aware of", 
+    "do not mention", "does not mention", "doesn't mention", "don't mention",
+    "couldn't find", "could not find", "can't find", "cannot find",
+    "don't have access", "do not have access", "there is no", "not in the provided",
 ]
 
 

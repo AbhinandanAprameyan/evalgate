@@ -34,4 +34,8 @@ def decide(current, baseline, rules):
             reasons.append(f"Critical category '{cat}' got worse ({old_val:.0f}% -> {new_val:.0f}%). Any drop is blocked.")
         elif d > rules.get("max_category_drop", 10):
             reasons.append(f"Category '{cat}' dropped {d:.1f} points ({old_val:.0f}% -> {new_val:.0f}%).")
+    for cat, minimum in rules.get("min_category_score", {}).items():
+        if cat in cur["categories"] and cur["categories"][cat] < minimum:
+            reasons.append(f"Category '{cat}' is {cur['categories'][cat]:.0f}%, "
+                        f"below the required minimum of {minimum}%.")
     return ("BLOCK" if reasons else "PASS"), reasons, cur, old

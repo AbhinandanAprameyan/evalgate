@@ -1,0 +1,71 @@
+name: EvalGate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  evalgate:
+    name: evalgate
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      MODEL: llama3.2:3b
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python libraries
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r deploy/requirements-deploy.txt requests
+
+      - name: Install Ollama and the 3B model
+        run: |
+          curl -fsSL https://ollama.com/install.sh | sh
+          (ollama serve > /tmp/ollama.log 2>&1 &) || true
+          sleep 5
+          ollama pull llama3.2:3b
+
+      - name: Start the chatbot
+        run: |
+          nohup uvicorn app:app --host 127.0.0.1 --port 8000 > /tmp/chatbot.log 2>&1 &
+          for i in $(seq 1 90); do
+            if curl -s -o /dev/null http://127.0.0.1:8000/docs; then echo "Chatbot is up"; break; fi
+            sleep 10
+          done
+          tail -n 20 /tmp/chatbot.log
+
+      - name: Run EvalGate (a BLOCK fails this check)
+        run: |
+          VERSION=$(python -c "import yaml; print(yaml.safe_load(open('assistant_config.yaml')).get('active_prompt', 'northpeak-v1-acl'))")
+          echo "Testing prompt version: $VERSION"
+          python -m evalgate run --config evalgate_ci.yaml --version "$VERSION" --sample 24
+
+      - name: Save the report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: evalgate-report
+          path: |
+            evalgate/reports/
+            evalgate/runs/
+
+  deploy:
+    name: deploy
+    needs: evalgate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy to Hugging Face Spaces
+        env:
+          HF_USER: ${{ secrets.HF_USER }}
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: bash deploy/sync_space.sh
