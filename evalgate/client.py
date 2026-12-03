@@ -8,6 +8,7 @@ class AssistantClient:
         self.question_field = cfg.get("question_field", "question")
         self.answer_field = cfg.get("answer_field", "answer")
         self.sources_field = cfg.get("sources_field")
+        self.contexts_field = cfg.get("contexts_field")      # NEW: the text of the chunks the chatbot used
         self.extra = {k: str(v).replace("{version}", version) for k, v in (cfg.get("extra_fields") or {}).items()}
         self.timeout = cfg.get("timeout_seconds", 180)
 
@@ -23,6 +24,7 @@ class AssistantClient:
             raise SystemExit(f"\nCould not reach the assistant at {self.endpoint} ({e}).\n"
                              "Is it running? Start it with: uvicorn app:app\n")
         latency = time.time() - start
-        answer = str(data.get(self.answer_field, ""))
         sources = data.get(self.sources_field, []) if self.sources_field else []
-        return answer, sources, latency
+        contexts = data.get(self.contexts_field, []) if self.contexts_field else []
+        return {"answer": str(data.get(self.answer_field, "")), "sources": sources or [],
+                "contexts": [str(c) for c in (contexts or [])], "latency": latency}

@@ -1,8 +1,10 @@
 # Which document set the assistant answers from. Switch domains by changing "active".
 active: northpeak
 
-# The AI model the assistant uses (Incident 2: try llama3.2:3b to save cost)
+# The AI model the assistant uses (the MODEL environment variable overrides it)
 model: llama3.1:8b
+
+# The prompt version that is live. Changing it is a change EvalGate must approve.
 active_prompt: northpeak-v1-acl
 
 domains:
@@ -12,6 +14,7 @@ domains:
     chunk_size: 512
     top_k: 5
     exclude_classifications: [Confidential, Restricted]
+    # exclude_paths: [archive/]     # experiment C: leave the policy archive out of the index (use a new collection name)
   fastapi:
     data_dir: data/fastapi_docs
     collection: fastapi_docs

@@ -12,6 +12,22 @@ def summarize(results):
             "counts": {k: v for k, v in cats.items()}}
 
 
+def faithfulness_reasons(current, rules):
+    """Absolute faithfulness rules: they apply whatever the baseline was."""
+    fr = rules.get("faithfulness")
+    if not fr:
+        return []
+    f = current.get("faithfulness")
+    if f is None:
+        return ["The faithfulness judge did not run, but this gate requires it. Run with --judge."] if fr.get("required") else []
+    reasons = []
+    if f["missing"] and fr.get("block_if_missing", True):
+        reasons.append(f"Faithfulness score missing for {len(f['missing'])} test(s): {', '.join(f['missing'])}.")
+    if f["mean"] is not None and f["mean"] < fr.get("min_mean", 0.7):
+        reasons.append(f"Mean faithfulness is {f['mean']:.2f}, below the required {fr.get('min_mean', 0.7):.2f}.")
+    return reasons
+
+
 def decide(current, baseline, rules):
     if baseline is None:
         return "NO BASELINE", ["No baseline saved yet. Run again with --save-baseline to create one."]
@@ -37,5 +53,6 @@ def decide(current, baseline, rules):
     for cat, minimum in rules.get("min_category_score", {}).items():
         if cat in cur["categories"] and cur["categories"][cat] < minimum:
             reasons.append(f"Category '{cat}' is {cur['categories'][cat]:.0f}%, "
-                        f"below the required minimum of {minimum}%.")
+                           f"below the required minimum of {minimum}%.")
+    reasons += faithfulness_reasons(current, rules)
     return ("BLOCK" if reasons else "PASS"), reasons, cur, old
