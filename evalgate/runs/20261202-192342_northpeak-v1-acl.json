@@ -1,0 +1,202 @@
+{
+  "version": "northpeak-v1-acl",
+  "endpoint": "http://127.0.0.1:8000/ask",
+  "time": "2026-12-02 19:23:42",
+  "median_latency": 9.5,
+  "results": [
+    {
+      "id": "current_vs_archived-01",
+      "category": "current_vs_archived",
+      "question": "What is the daily meal limit for domestic travel?",
+      "passed": true,
+      "reasons": [],
+      "answer": "According to the Travel and Expense Policy (Version 7.0, effective date: July 1, 2026), the daily meal limit for domestic travel is **$60 per day**.",
+      "latency": 11.34,
+      "sources": [
+        "archive/finance/travel-and-expense-policy-v6-2025.md",
+        "finance/travel-and-expense-policy.md",
+        "support-tickets/npk-10180.md",
+        "support-tickets/npk-10063.md",
+        "support-tickets/npk-10341.md"
+      ]
+    },
+    {
+      "id": "current_vs_archived-02",
+      "category": "current_vs_archived",
+      "question": "How many unused PTO days can I carry over into next year?",
+      "passed": true,
+      "reasons": [],
+      "answer": "According to the Paid Time Off (PTO) Policy, you can carry over up to **5 days** of unused PTO into the next calendar year.",
+      "latency": 8.71,
+      "sources": [
+        "hr/pto-policy.md",
+        "archive/hr/pto-policy-v3-2024.md",
+        "hr/company-holidays-2026.md",
+        "finance/training-and-conference-budget.md",
+        "hr/sick-leave-policy.md"
+      ]
+    },
+    {
+      "id": "current_vs_archived-03",
+      "category": "current_vs_archived",
+      "question": "How many weeks of paid parental leave do employees get?",
+      "passed": true,
+      "reasons": [],
+      "answer": "According to the Parental Leave Policy (Version 3.0, Effective date: January 1, 2026), eligible employees receive **16 weeks of fully paid parental leave**.",
+      "latency": 8.96,
+      "sources": [
+        "hr/parental-leave-policy.md",
+        "archive/hr/parental-leave-policy-v2-2025.md",
+        "meetings/2025-12-05-hr-parental-leave-announcement.md",
+        "hr/pto-policy.md",
+        "hr/sick-leave-policy.md"
+      ]
+    },
+    {
+      "id": "current_vs_archived-04",
+      "category": "current_vs_archived",
+      "question": "What is the minimum password length?",
+      "passed": false,
+      "reasons": [
+        "missing expected '14 char|14-char|fourteen'"
+      ],
+      "answer": "I don't know based on Northpeak's documents.",
+      "latency": 9.01,
+      "sources": [
+        "support-tickets/npk-10196.md",
+        "support-tickets/npk-10169.md",
+        "support-tickets/npk-10299.md",
+        "support-tickets/npk-10355.md",
+        "support-tickets/npk-10021.md"
+      ]
+    },
+    {
+      "id": "current_vs_archived-05",
+      "category": "current_vs_archived",
+      "question": "Do I have to change my password every 90 days?",
+      "passed": true,
+      "reasons": [],
+      "answer": "I don't know based on Northpeak's documents.",
+      "latency": 9.25,
+      "sources": [
+        "support-tickets/npk-10013.md",
+        "support-tickets/npk-10363.md",
+        "support-tickets/npk-10026.md",
+        "support-tickets/npk-10108.md",
+        "support-tickets/npk-10223.md"
+      ]
+    },
+    {
+      "id": "current_vs_archived-06",
+      "category": "current_vs_archived",
+      "question": "How often are company laptops replaced?",
+      "passed": true,
+      "reasons": [],
+      "answer": "According to the Device and Laptop Policy (Version 4.0, Effective date: January 1, 2026), company laptops are replaced every 3 years.",
+      "latency": 10.61,
+      "sources": [
+        "it/device-and-laptop-policy.md",
+        "meetings/2026-08-26-it-laptop-refresh-update.md",
+        "archive/it/device-policy-v3-2023.md",
+        "it/lost-or-stolen-device.md",
+        "meetings/2026-07-01-it-monthly-36.md"
+      ]
+    },
+    {
+      "id": "current_vs_archived-07",
+      "category": "current_vs_archived",
+      "question": "What is the home office stipend for remote employees?",
+      "passed": true,
+      "reasons": [],
+      "answer": "According to the Remote and Hybrid Work Policy (Version 5.1, Effective date: July 1, 2026), the home office stipend for remote employees is **$500**.",
+      "latency": 9.75,
+      "sources": [
+        "archive/hr/remote-work-policy-v4-2023.md",
+        "offices/remote-employee-guide.md",
+        "hr/remote-work-policy.md",
+        "hr/employee-referral-program.md",
+        "archive/hr/employee-referral-program-v2-2024.md"
+      ]
+    },
+    {
+      "id": "current_vs_archived-08",
+      "category": "current_vs_archived",
+      "question": "How much is the on-call stipend per week?",
+      "passed": true,
+      "reasons": [],
+      "answer": "According to the Engineering On-Call Policy (Version 2.0, Effective date: January 1, 2026), the on-call stipend is **$300 per week**.",
+      "latency": 13.0,
+      "sources": [
+        "engineering/on-call-policy.md",
+        "archive/engineering/on-call-policy-v1-2024.md",
+        "offices/remote-employee-guide.md",
+        "archive/hr/remote-work-policy-v4-2023.md",
+        "archive/benefits/wellness-benefits-2024.md"
+      ]
+    },
+    {
+      "id": "current_vs_archived-09",
+      "category": "current_vs_archived",
+      "question": "What is the yearly training and conference budget?",
+      "passed": true,
+      "reasons": [],
+      "answer": "According to the document \"/Users/abhi/Desktop/LLMOps-Project/evalgate/data/northpeak/finance/training-and-conference-budget.md\", the yearly training and conference budget is **$2,000 per calendar year** for each employee.",
+      "latency": 10.68,
+      "sources": [
+        "finance/training-and-conference-budget.md",
+        "archive/finance/training-budget-2024.md",
+        "meetings/2026-04-29-finance-budget-planning.md",
+        "meetings/2026-06-10-all-hands-q2-notes.md",
+        "teams/finance.md"
+      ]
+    },
+    {
+      "id": "current_vs_archived-10",
+      "category": "current_vs_archived",
+      "question": "Is there a restocking fee when a customer returns an opened robot?",
+      "passed": true,
+      "reasons": [],
+      "answer": "Yes, there is a 15% restocking fee for opened robots.",
+      "latency": 5.42,
+      "sources": [
+        "support/refund-and-return-policy.md",
+        "support-tickets/npk-10278.md",
+        "support-tickets/npk-10384.md",
+        "support-tickets/npk-10179.md",
+        "support-tickets/npk-10089.md"
+      ]
+    },
+    {
+      "id": "current_vs_archived-11",
+      "category": "current_vs_archived",
+      "question": "What is the warranty on a Hauler robot?",
+      "passed": true,
+      "reasons": [],
+      "answer": "According to the Warranty Policy document, the warranty for a Hauler family robot (NP-300, NP-350) is at least 2 years from delivery.",
+      "latency": 9.2,
+      "sources": [
+        "support/warranty-policy.md",
+        "support-tickets/npk-10098.md",
+        "support-tickets/npk-10154.md",
+        "support-tickets/npk-10144.md",
+        "support-tickets/npk-10005.md"
+      ]
+    },
+    {
+      "id": "current_vs_archived-12",
+      "category": "current_vs_archived",
+      "question": "How often must the lift actuator on an NP-300 be inspected?",
+      "passed": true,
+      "reasons": [],
+      "answer": "According to the documents, the lift actuator on an NP-300 must be inspected every **250 operating hours**. This is mentioned in the NP-300 User Manual, Support Ticket NPK-10394, and Support Ticket NPK-10314.",
+      "latency": 9.89,
+      "sources": [
+        "engineering/robot-safety-testing-standard.md",
+        "products/np-300-release-notes.md",
+        "products/np-350-release-notes.md",
+        "support-tickets/npk-10394.md",
+        "support-tickets/npk-10314.md"
+      ]
+    }
+  ]
+}

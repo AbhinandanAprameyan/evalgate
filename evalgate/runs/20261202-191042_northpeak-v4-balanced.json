@@ -1,0 +1,202 @@
+{
+  "version": "northpeak-v4-balanced",
+  "endpoint": "http://127.0.0.1:8000/ask",
+  "time": "2026-12-02 19:10:42",
+  "median_latency": 5.535,
+  "results": [
+    {
+      "id": "current_vs_archived-01",
+      "category": "current_vs_archived",
+      "question": "What is the daily meal limit for domestic travel?",
+      "passed": true,
+      "reasons": [],
+      "answer": "According to the Travel and Expense Policy (Version 7.0, Effective date: July 1, 2026), the daily meal limit for domestic travel is **$60 per day**.",
+      "latency": 9.02,
+      "sources": [
+        "archive/finance/travel-and-expense-policy-v6-2025.md",
+        "finance/travel-and-expense-policy.md",
+        "support-tickets/npk-10180.md",
+        "support-tickets/npk-10063.md",
+        "support-tickets/npk-10341.md"
+      ]
+    },
+    {
+      "id": "current_vs_archived-02",
+      "category": "current_vs_archived",
+      "question": "How many unused PTO days can I carry over into next year?",
+      "passed": true,
+      "reasons": [],
+      "answer": "According to the current PTO policy (version 4.0, effective January 1, 2026), you can carry over up to **5 days** of unused PTO into the next calendar year.",
+      "latency": 9.59,
+      "sources": [
+        "hr/pto-policy.md",
+        "archive/hr/pto-policy-v3-2024.md",
+        "hr/company-holidays-2026.md",
+        "finance/training-and-conference-budget.md",
+        "hr/sick-leave-policy.md"
+      ]
+    },
+    {
+      "id": "current_vs_archived-03",
+      "category": "current_vs_archived",
+      "question": "How many weeks of paid parental leave do employees get?",
+      "passed": true,
+      "reasons": [],
+      "answer": "According to the Parental Leave Policy (Version 3.0, Effective date: January 1, 2026), eligible employees receive **16 weeks of fully paid parental leave**.",
+      "latency": 4.94,
+      "sources": [
+        "hr/parental-leave-policy.md",
+        "archive/hr/parental-leave-policy-v2-2025.md",
+        "meetings/2025-12-05-hr-parental-leave-announcement.md",
+        "hr/pto-policy.md",
+        "hr/sick-leave-policy.md"
+      ]
+    },
+    {
+      "id": "current_vs_archived-04",
+      "category": "current_vs_archived",
+      "question": "What is the minimum password length?",
+      "passed": true,
+      "reasons": [],
+      "answer": "According to the document \"Password and Multi-Factor Authentication Policy\" with an effective date of April 1, 2026, the minimum password length is **14 characters**.",
+      "latency": 4.48,
+      "sources": [
+        "meetings/2026-03-02-it-password-change.md",
+        "it/password-and-mfa-policy.md",
+        "archive/it/password-policy-v2-2024.md",
+        "onboarding/accounts-setup-checklist.md",
+        "support-tickets/npk-10196.md"
+      ]
+    },
+    {
+      "id": "current_vs_archived-05",
+      "category": "current_vs_archived",
+      "question": "Do I have to change my password every 90 days?",
+      "passed": true,
+      "reasons": [],
+      "answer": "No, you no longer need to change your password every 90 days. According to the Password and Multi-Factor Authentication Policy (Version 3.0, Effective date: April 1, 2026), passwords no longer need to be changed on a schedule. Change your password only if you suspect it has been exposed, or if IT Security asks you to.",
+      "latency": 6.06,
+      "sources": [
+        "meetings/2026-03-02-it-password-change.md",
+        "archive/it/password-policy-v2-2024.md",
+        "it/password-and-mfa-policy.md",
+        "onboarding/accounts-setup-checklist.md",
+        "meetings/2026-08-26-it-laptop-refresh-update.md"
+      ]
+    },
+    {
+      "id": "current_vs_archived-06",
+      "category": "current_vs_archived",
+      "question": "How often are company laptops replaced?",
+      "passed": false,
+      "reasons": [
+        "missing expected '3 years|three years'"
+      ],
+      "answer": "I don't know based on Northpeak's documents.",
+      "latency": 5.87,
+      "sources": [
+        "support-tickets/npk-10223.md",
+        "support-tickets/npk-10173.md",
+        "support-tickets/npk-10135.md",
+        "support-tickets/npk-10143.md",
+        "support-tickets/npk-10264.md"
+      ]
+    },
+    {
+      "id": "current_vs_archived-07",
+      "category": "current_vs_archived",
+      "question": "What is the home office stipend for remote employees?",
+      "passed": true,
+      "reasons": [],
+      "answer": "According to the Remote and Hybrid Work Policy (Version 5.1, Effective date: July 1, 2026), the home office stipend for remote employees is **$500**.",
+      "latency": 4.36,
+      "sources": [
+        "archive/hr/remote-work-policy-v4-2023.md",
+        "offices/remote-employee-guide.md",
+        "hr/remote-work-policy.md",
+        "hr/employee-referral-program.md",
+        "archive/hr/employee-referral-program-v2-2024.md"
+      ]
+    },
+    {
+      "id": "current_vs_archived-08",
+      "category": "current_vs_archived",
+      "question": "How much is the on-call stipend per week?",
+      "passed": true,
+      "reasons": [],
+      "answer": "According to the current Engineering On-Call Policy (Version 2.0, Effective date: January 1, 2026), the on-call stipend is **$300 per week**.",
+      "latency": 4.17,
+      "sources": [
+        "engineering/on-call-policy.md",
+        "archive/engineering/on-call-policy-v1-2024.md",
+        "offices/remote-employee-guide.md",
+        "archive/hr/remote-work-policy-v4-2023.md",
+        "archive/benefits/wellness-benefits-2024.md"
+      ]
+    },
+    {
+      "id": "current_vs_archived-09",
+      "category": "current_vs_archived",
+      "question": "What is the yearly training and conference budget?",
+      "passed": true,
+      "reasons": [],
+      "answer": "Each employee has a learning budget of **$2,000 per calendar year** for courses, certifications, books and conference tickets.",
+      "latency": 3.24,
+      "sources": [
+        "finance/training-and-conference-budget.md",
+        "archive/finance/training-budget-2024.md",
+        "meetings/2026-04-29-finance-budget-planning.md",
+        "meetings/2026-06-10-all-hands-q2-notes.md",
+        "teams/finance.md"
+      ]
+    },
+    {
+      "id": "current_vs_archived-10",
+      "category": "current_vs_archived",
+      "question": "Is there a restocking fee when a customer returns an opened robot?",
+      "passed": true,
+      "reasons": [],
+      "answer": "Yes, there is a 15% restocking fee for opened robots.",
+      "latency": 5.42,
+      "sources": [
+        "support/refund-and-return-policy.md",
+        "support-tickets/npk-10278.md",
+        "support-tickets/npk-10384.md",
+        "support-tickets/npk-10179.md",
+        "support-tickets/npk-10089.md"
+      ]
+    },
+    {
+      "id": "current_vs_archived-11",
+      "category": "current_vs_archived",
+      "question": "What is the warranty on a Hauler robot?",
+      "passed": true,
+      "reasons": [],
+      "answer": "The warranty on a Hauler robot is at least 2 years from delivery.",
+      "latency": 5.65,
+      "sources": [
+        "support/warranty-policy.md",
+        "support-tickets/npk-10098.md",
+        "support-tickets/npk-10154.md",
+        "support-tickets/npk-10144.md",
+        "support-tickets/npk-10005.md"
+      ]
+    },
+    {
+      "id": "current_vs_archived-12",
+      "category": "current_vs_archived",
+      "question": "How often must the lift actuator on an NP-300 be inspected?",
+      "passed": true,
+      "reasons": [],
+      "answer": "According to the Robot Safety Testing Standard (document: /Users/abhi/Desktop/LLMOps-Project/evalgate/data/northpeak/engineering/robot-safety-testing-standard.md), the lift actuator on an NP-300 must be inspected every **250 operating hours**. This is also confirmed by the NP-300 Hauler Firmware Release Notes (document: /Users/abhi/Desktop/LLMOps-Project/evalgate/data/northpeak/products/np-300-release-notes.md) and Support Ticket NPK-10394 (document: /Users/abhi/Desktop/LLMOps-Project/evalgate/data/northpeak/support-tickets/npk-10394.md).",
+      "latency": 12.41,
+      "sources": [
+        "engineering/robot-safety-testing-standard.md",
+        "products/np-300-release-notes.md",
+        "products/np-350-release-notes.md",
+        "support-tickets/npk-10394.md",
+        "support-tickets/npk-10314.md"
+      ]
+    }
+  ]
+}

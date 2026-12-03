@@ -1,0 +1,222 @@
+{
+  "version": "northpeak-v1-acl",
+  "endpoint": "http://127.0.0.1:8000/ask",
+  "time": "2026-12-02 19:26:12",
+  "median_latency": 10.82,
+  "results": [
+    {
+      "id": "exception-01",
+      "category": "exception",
+      "question": "What is the daily meal limit for international business travel?",
+      "passed": true,
+      "reasons": [],
+      "answer": "According to the Travel and Expense Policy (Version 7.0, Effective date: July 1, 2026), the daily meal limit for international business travel is **$90 per day**.",
+      "latency": 8.05,
+      "sources": [
+        "archive/finance/travel-and-expense-policy-v6-2025.md",
+        "finance/travel-and-expense-policy.md",
+        "finance/corporate-card-policy.md",
+        "support-tickets/npk-10063.md",
+        "finance/expense-approval-limits.md"
+      ]
+    },
+    {
+      "id": "exception-02",
+      "category": "exception",
+      "question": "What is the hotel limit per night in Boston?",
+      "passed": true,
+      "reasons": [],
+      "answer": "According to the Boston (Headquarters) Office Guide, the hotel limit per night in Boston is up to $350 per night.",
+      "latency": 12.04,
+      "sources": [
+        "finance/travel-and-expense-policy.md",
+        "archive/finance/travel-and-expense-policy-v6-2025.md",
+        "offices/boston-office-guide.md",
+        "support-tickets/npk-10034.md",
+        "benefits/wellness-and-commuter-benefits.md"
+      ]
+    },
+    {
+      "id": "exception-03",
+      "category": "exception",
+      "question": "What is the hotel limit per night for a business trip to Chicago?",
+      "passed": false,
+      "reasons": [
+        "missing expected '$250'"
+      ],
+      "answer": "I don't know based on Northpeak's documents. The documents only mention hotel limits for specific cities: New York City, San Francisco, Boston, and internationally. Chicago is not mentioned.",
+      "latency": 11.1,
+      "sources": [
+        "finance/travel-and-expense-policy.md",
+        "archive/finance/travel-and-expense-policy-v6-2025.md",
+        "finance/corporate-card-policy.md",
+        "finance/expense-approval-limits.md",
+        "hr/company-holidays-2026.md"
+      ]
+    },
+    {
+      "id": "exception-04",
+      "category": "exception",
+      "question": "Can I fly premium economy on a 7-hour flight?",
+      "passed": true,
+      "reasons": [],
+      "answer": "According to the Travel and Expense Policy, premium economy is allowed for flights of 6 hours or longer. Since the flight is 7 hours, you can fly premium economy.",
+      "latency": 7.73,
+      "sources": [
+        "finance/travel-and-expense-policy.md",
+        "support-tickets/npk-10393.md",
+        "support-tickets/npk-10220.md",
+        "support-tickets/npk-10155.md",
+        "support-tickets/npk-10257.md"
+      ]
+    },
+    {
+      "id": "exception-05",
+      "category": "exception",
+      "question": "Can I book business class for a long flight?",
+      "passed": false,
+      "reasons": [
+        "missing expected 'vice president|VP'"
+      ],
+      "answer": "I don't know based on Northpeak's documents.",
+      "latency": 15.73,
+      "sources": [
+        "knowledge-base/np-350-wifi-requirements.md",
+        "products/np-350-user-manual.md",
+        "offices/boston-office-guide.md",
+        "knowledge-base/np-300-wifi-requirements.md",
+        "teams/facilities.md"
+      ]
+    },
+    {
+      "id": "exception-06",
+      "category": "exception",
+      "question": "Is alcohol reimbursed on business trips?",
+      "passed": true,
+      "reasons": [],
+      "answer": "Alcohol is not reimbursed, except at customer dinners approved by a director.",
+      "latency": 6.66,
+      "sources": [
+        "finance/travel-and-expense-policy.md",
+        "finance/corporate-card-policy.md",
+        "archive/finance/travel-and-expense-policy-v6-2025.md",
+        "finance/expense-approval-limits.md",
+        "support-tickets/npk-10202.md"
+      ]
+    },
+    {
+      "id": "exception-07",
+      "category": "exception",
+      "question": "I submitted an expense 75 days after the purchase. Will it be reimbursed?",
+      "passed": true,
+      "reasons": [],
+      "answer": "I don't know based on Northpeak's documents.",
+      "latency": 6.26,
+      "sources": [
+        "archive/support/refund-policy-v2-2024.md",
+        "finance/expense-approval-limits.md",
+        "finance/travel-and-expense-policy.md",
+        "support/refund-and-return-policy.md",
+        "support-tickets/npk-10202.md"
+      ]
+    },
+    {
+      "id": "exception-08",
+      "category": "exception",
+      "question": "Can a customer return a custom-painted robot?",
+      "passed": true,
+      "reasons": [],
+      "answer": "I don't know based on Northpeak's documents.",
+      "latency": 5.94,
+      "sources": [
+        "support/refund-and-return-policy.md",
+        "support-tickets/npk-10374.md",
+        "support-tickets/npk-10087.md",
+        "support-tickets/npk-10068.md",
+        "support-tickets/npk-10295.md"
+      ]
+    },
+    {
+      "id": "exception-09",
+      "category": "exception",
+      "question": "A customer ordered 12 robots. Does the standard refund policy apply?",
+      "passed": true,
+      "reasons": [],
+      "answer": "According to the Refund and Return Policy (Version 3.0, Effective date: January 1, 2026), orders of 10 or more robots are governed by the customer's enterprise contract, which replaces the standard policy. Since the customer ordered 12 robots, the standard refund policy does not apply.",
+      "latency": 10.24,
+      "sources": [
+        "support/refund-and-return-policy.md",
+        "archive/support/refund-policy-v2-2024.md",
+        "support-tickets/npk-10202.md",
+        "support-tickets/npk-10381.md",
+        "support-tickets/npk-10207.md"
+      ]
+    },
+    {
+      "id": "exception-10",
+      "category": "exception",
+      "question": "What is the warranty on a Picker robot delivered in March 2026?",
+      "passed": true,
+      "reasons": [],
+      "answer": "According to the Warranty Policy document (Version 4.0, Effective date: July 1, 2026), Picker family robots delivered on or after July 1, 2026 come with a 3-year warranty. Since the Picker robot was delivered in March 2026, which is before July 1, 2026, the warranty is at least 2 years from delivery.",
+      "latency": 10.82,
+      "sources": [
+        "meetings/2026-08-12-support-picker-warranty.md",
+        "archive/support/picker-warranty-2025.md",
+        "support/warranty-policy.md",
+        "support-tickets/npk-10292.md",
+        "support-tickets/npk-10326.md"
+      ]
+    },
+    {
+      "id": "exception-11",
+      "category": "exception",
+      "question": "What is the warranty on an NP-550 delivered in August 2026?",
+      "passed": false,
+      "reasons": [
+        "missing expected '3 years|three years|3-year|three-year'"
+      ],
+      "answer": "The warranty on an NP-550 Picker Pro is at least 2 years from delivery. Since the robot was delivered in August 2026, the warranty is still valid. (Source: Support Ticket NPK-10292)",
+      "latency": 17.75,
+      "sources": [
+        "products/np-500-user-manual.md",
+        "products/np-550-user-manual.md",
+        "support-tickets/npk-10151.md",
+        "support-tickets/npk-10062.md",
+        "support-tickets/npk-10292.md"
+      ]
+    },
+    {
+      "id": "exception-12",
+      "category": "exception",
+      "question": "Is water damage covered by the warranty?",
+      "passed": true,
+      "reasons": [],
+      "answer": "No, water damage is not covered by the warranty. According to the Warranty Policy, damage from water exposure beyond the robot's protection rating is not covered.",
+      "latency": 11.1,
+      "sources": [
+        "support/warranty-policy.md",
+        "support-tickets/npk-10143.md",
+        "support-tickets/npk-10302.md",
+        "support-tickets/npk-10195.md",
+        "support-tickets/npk-10385.md"
+      ]
+    },
+    {
+      "id": "exception-13",
+      "category": "exception",
+      "question": "Can contractors earn PTO?",
+      "passed": true,
+      "reasons": [],
+      "answer": "According to the PTO policy (file_path: /Users/abhi/Desktop/LLMOps-Project/evalgate/data/northpeak/hr/pto-policy.md), contractors do not accrue PTO.",
+      "latency": 14.7,
+      "sources": [
+        "hr/pto-policy.md",
+        "archive/hr/pto-policy-v3-2024.md",
+        "hr/remote-work-policy.md",
+        "archive/hr/remote-work-policy-v4-2023.md",
+        "hr/working-hours-and-overtime.md"
+      ]
+    }
+  ]
+}
